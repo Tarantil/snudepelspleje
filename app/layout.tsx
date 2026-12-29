@@ -52,6 +52,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="da" className={`${nunito.variable} ${openSans.variable}`}>
       <body>
+        <div id="lightbox"></div>
         {children}
       </body>
     </html>

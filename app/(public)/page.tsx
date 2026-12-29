@@ -25,8 +25,8 @@ export default function Home() {
                     <Link href="/book-en-tid" className={`btn ${classes.btn}`}>Book en tid</Link>
                 </div>
             </div>
-            <img src="/images/home-1.png" alt="" className={classes.heroImg}/>
-            <img src="/images/home-2.png" alt="" className={classes.heroImg2}/>
+            <img src="/images/home-11.png" alt="" className={classes.heroImg}/>
+            <img src="/images/home-21.png" alt="" className={classes.heroImg2}/>
             <svg className={classes.bubble1} width="922" height="598" viewBox="0 0 922 598" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M8.9306 554.104C-21.0693 518.604 187.836 311.268 240.931 144.103C326.286 5.03697 477.431 -5.78044 556.931 13.1035C636.431 31.9874 697 157.103 832.431 68.6035C967.861 -19.8964 902.432 261.825 876.431 567.604C787.488 610.478 38.9305 589.604 8.9306 554.104Z" fill="#F4E8D7" strokeWidth="12" stroke="#F4E8D7"/>
             </svg>

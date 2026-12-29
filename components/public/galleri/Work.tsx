@@ -1,6 +1,13 @@
+
+"use client";
+
 import Image from "next/image";
 import type { Work } from "@/types/work";
 import classes from "./Work.module.css";
+
+type WorkProps = Work & {
+  onImageClick: (imageIndex: number) => void;
+};
 
 export default function Work({
   before_image_url,
@@ -8,12 +15,17 @@ export default function Work({
   name,
   breed,
   description,
-}: Work) {
-    
+  onImageClick,
+}: WorkProps) {
   return (
     <div className={classes.item}>
       <div className={classes.images}>
-        <div className={classes.image}>
+        <button
+          type="button"
+          className={classes.image}
+          onClick={() => onImageClick(0)}
+          aria-label={`${name} - før`}
+        >
           <Image
             src={before_image_url}
             alt={`${name} - før`}
@@ -23,9 +35,14 @@ export default function Work({
           />
 
           <span className={classes.label}>Før</span>
-        </div>
+        </button>
 
-        <div className={classes.image}>
+        <button
+          type="button"
+          className={classes.image}
+          onClick={() => onImageClick(1)}
+          aria-label={`${name} - efter`}
+        >
           <Image
             src={after_image_url}
             alt={`${name} - efter`}
@@ -37,17 +54,13 @@ export default function Work({
           <span className={`${classes.label} ${classes.labelEfter}`}>
             Efter
           </span>
-        </div>
+        </button>
       </div>
 
       <div className={classes.content}>
         <h5>{name}</h5>
 
-        {breed && (
-          <p>
-            <i>{breed}</i>
-          </p>
-        )}
+        {breed && <p><i>{breed}</i></p>}
 
         {description && <p>{description}</p>}
       </div>

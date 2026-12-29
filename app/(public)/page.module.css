@@ -72,19 +72,28 @@
 @media (max-width: 768px) {
     .heroImg{
         top: 70px;
-        max-width: 200px;
-        right: -5%;
+        max-width: 250px;
+        right: -10px;
+        transform: rotate(-117deg);
     }
     .hero{
         padding-top: 200px;
     }
     .heroImg2{
-        max-width: 150px;
+        max-width: 200px;
     }
 }
 @media (max-width: 650px) {
     .btn{
         margin-top: 20px;
+    }
+}
+@media (max-width: 560px) {
+    .heroImg{
+        max-width: 200px;
+    }
+    .heroImg2{
+        max-width: 150px;
     }
 }
 @media (max-width: 400px) {

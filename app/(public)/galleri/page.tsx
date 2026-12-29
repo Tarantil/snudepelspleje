@@ -6,6 +6,7 @@ import CTA from "@/components/public/CTA";
 import { createPublicServerClient } from "@/lib/supabasePublicServer";
 import { Metadata } from "next";
 import Loading from "@/app/loading";
+import GalleryGrid from "@/components/public/galleri/GalleryGrid";
 
 export const metadata: Metadata = {
   title: "Galleri | Se før og efter billeder af hunde",
@@ -36,20 +37,14 @@ async function GalleryContent() {
     return <p>Kunne ikke indlæse galleriet.</p>;
   }
 
-  return (
-    <div className={classes.grid}>
-      {works?.map((work) => (
-        <Work key={work.id} {...work} />
-      ))}
-    </div>
-  );
+  return <GalleryGrid works={works ?? []} />;
 }
 
 export default function Galleri() {
   return (
     <main>
       <Hero
-        image="/images/galleri-banner.png"
+        image="/images/galleri-banner1.png"
         link={{ url: "/book-en-tid", title: "Book en tid" }}
         limitHeight={true}
       >
