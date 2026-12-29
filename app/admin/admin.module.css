@@ -5,13 +5,13 @@
 }
 
 
-.form {
+.content form {
   display: flex;
   flex-direction: column;
   gap: 24px;
 }
 
-.form :global(.btn) {
+.content form :global(.btn) {
   max-width: 200px;
 }
 

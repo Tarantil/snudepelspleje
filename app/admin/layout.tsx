@@ -1,5 +1,15 @@
+import { Suspense } from "react";
 import AdminSidebar from "../../components/admin/AdminSidebar";
 import classes from "./layout.module.css";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Admin | Snude Pelspleje",
+  robots: {
+    index: false,
+    follow: false,
+  },
+};
 
 export default function AdminLayout({
   children,
@@ -8,7 +18,9 @@ export default function AdminLayout({
 }) {
   return (
     <div className={classes.layout}>
-      <AdminSidebar />
+      <Suspense fallback={<div />}>
+        <AdminSidebar />
+      </Suspense>
 
       <div className={classes.content}>
         {children}

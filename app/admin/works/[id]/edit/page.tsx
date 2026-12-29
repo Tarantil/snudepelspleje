@@ -7,9 +7,20 @@ import { createClient } from "@/lib/supabaseServer";
 import WorkForm from "@/components/admin/WorkForm";
 
 import classes from "../../../admin.module.css";
+import { Metadata } from "next";
 
 type EditPageProps = {
   params: Promise<{ id: string }>;
+};
+
+export const instant = false;
+
+export const metadata: Metadata = {
+  title: "Rediger arbejde | Snude Pelspleje",
+  robots: {
+    index: false,
+    follow: false,
+  },
 };
 
 export default async function EditPage({ params }: EditPageProps) {

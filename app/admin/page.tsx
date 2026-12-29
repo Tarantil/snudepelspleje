@@ -9,6 +9,8 @@ import {
 import { requireAdmin } from "@/lib/supabase/auth";
 import classes from "./admin.module.css";
 
+export const instant = false;
+
 export default async function AdminDashboard() {
   const supabase = await requireAdmin();
 

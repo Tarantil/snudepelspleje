@@ -4,6 +4,17 @@ import { ArrowLeft } from "lucide-react";
 
 import classes from "../../admin.module.css";
 import ServiceForm from "@/components/admin/ServiceForm";
+import { Metadata } from "next";
+
+export const instant = false;
+
+export const metadata: Metadata = {
+  title: "Tilføj behandling | Snude Pelspleje",
+  robots: {
+    index: false,
+    follow: false,
+  },
+};
 
 export default function NewServicePage() {
   return (

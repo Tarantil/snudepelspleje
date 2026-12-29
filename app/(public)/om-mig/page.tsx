@@ -3,6 +3,28 @@ import CTA from "@/components/public/CTA";
 import Hero from "@/components/public/Hero";
 import Stats from "@/components/public/front-page/Stats";
 import { Award, PawPrint, Scissors } from "lucide-react";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Om mig | Snude Pelspleje",
+  description:
+    "Læs historien bag Snude Pelspleje. Mød din groomer, og lær mere om min passion for dyr, professionelle uddannelse og kærlige tilgang til pelspleje.",
+  openGraph: {
+    title: "Om mig | Snude Pelspleje",
+    description:
+      "Mød personen bag Snude Pelspleje, og læs om min passion for dyr og mit ønske om at tilbyde tryg og professionel pelspleje.",
+    url: "https://snudepelspleje.dk/om-mig",
+    siteName: "Snude Pelspleje",
+    type: "website",
+    locale: "da_DK",
+    images: [
+      {
+        url: "/images/portrait.png",
+        alt: "Groomeren bag Snude Pelspleje",
+      },
+    ],
+  },
+};
 
 export default function About(){
     return (

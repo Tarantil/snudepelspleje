@@ -6,6 +6,7 @@ import { ArrowLeft } from "lucide-react";
 import { requireAdmin } from "@/lib/supabase/auth";
 import classes from "../../../admin.module.css";
 import ServiceForm from "@/components/admin/ServiceForm";
+import { Metadata } from "next";
 
 type ServicePrice = {
   size: string;
@@ -33,6 +34,16 @@ type EditServicePageProps = {
   params: Promise<{
     id: string;
   }>;
+};
+
+export const instant = false;
+
+export const metadata: Metadata = {
+  title: "Rediger behandling | Snude Pelspleje",
+  robots: {
+    index: false,
+    follow: false,
+  },
 };
 
 export default async function EditServicePage({

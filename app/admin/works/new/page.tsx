@@ -4,6 +4,17 @@ import { ArrowLeft } from "lucide-react";
 import { requireAdmin } from "@/lib/supabase/auth";
 import classes from "../../admin.module.css";
 import WorkForm from "@/components/admin/WorkForm";
+import { Metadata } from "next";
+
+export const instant = false;
+
+export const metadata: Metadata = {
+  title: "Tilføj arbejde | Snude Pelspleje",
+  robots: {
+    index: false,
+    follow: false,
+  },
+};
 
 export default async function NewWorkPage() {
   await requireAdmin();

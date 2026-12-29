@@ -5,8 +5,17 @@ import { requireAdmin } from "@/lib/supabase/auth";
 import classes from "../admin.module.css";
 import { Service } from "@/types/services";
 import DeleteServiceButton from "@/components/admin/DeleteServiceButton";
+import { Metadata } from "next";
 
+export const instant = false;
 
+export const metadata: Metadata = {
+  title: "Behandlinger | Snude Pelspleje",
+  robots: {
+    index: false,
+    follow: false,
+  },
+};
 
 export default async function AdminServicesPage() {
   const supabase = await requireAdmin();

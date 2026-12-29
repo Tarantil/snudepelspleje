@@ -4,6 +4,7 @@ import DeleteWorkButton from "@/components/admin/DeleteWorkButton";
 
 import { requireAdmin } from "@/lib/supabase/auth";
 import classes from "../admin.module.css";
+import { Metadata } from "next";
 
 type Work = {
   id: string;
@@ -13,6 +14,16 @@ type Work = {
   before_image_url: string;
   after_image_url: string;
   is_published: boolean;
+};
+
+export const instant = false;
+
+export const metadata: Metadata = {
+  title: "Galleri | Snude Pelspleje",
+  robots: {
+    index: false,
+    follow: false,
+  },
 };
 
 export default async function AdminWorksPage() {

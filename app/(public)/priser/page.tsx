@@ -1,13 +1,31 @@
 import PriceItem from "@/components/public/priser/PriceItem";
 import classes from "./page.module.css";
-
-import { createClient } from "@/lib/supabaseServer";
+import { createPublicServerClient } from "@/lib/supabasePublicServer";
+import { Suspense } from "react";
 
 import { Heart, Info, PawPrint, Sparkles } from "lucide-react";
 import MiniHero from "@/components/public/MiniHero";
 
-export default async function Priser() {
-  const supabase = await createClient();
+import type { Metadata } from "next";
+import Loading from "@/app/loading";
+
+export const metadata: Metadata = {
+  title: "Priser på hundepleje | Snude Pelspleje",
+  description:
+    "Se priser på hundeklip og pelspleje hos Snude Pelspleje. Find den rette pelsplejepakke til din hund, og læs om behandlinger og vejledende priser.",
+  openGraph: {
+    title: "Priser på hundepleje | Snude Pelspleje",
+    description:
+      "Se vores pelsplejepakker og vejledende priser. Vi tilbyder skånsom og professionel pelspleje med fokus på din hunds trivsel.",
+    url: "https://snudepelspleje.dk/priser",
+    siteName: "Snude Pelspleje",
+    type: "website",
+    locale: "da_DK",
+  },
+};
+
+async function PriserContent() {
+  const supabase = createPublicServerClient();
 
   const { data: services, error } = await supabase
     .from("services")
@@ -17,24 +35,23 @@ export default async function Priser() {
 
   if (error) {
     console.error("Error fetching services:", error);
+    return <p>Kunne ikke hente priser.</p>;
   }
 
-  const packages = services?.filter(
-    (item) => item.pricing_type === "tiered"
-  ) ?? [];
+  const packages =
+    services?.filter((item) => item.pricing_type === "tiered") ?? [];
 
-  const packagesMini = services?.filter(
-    (item) => item.pricing_type === "fixed"
-  ) ?? [];
+  const packagesMini =
+    services?.filter((item) => item.pricing_type === "fixed") ?? [];
 
   return (
     <>
       <MiniHero>
         <h1>Pelspleje pakker</h1>
         <p>
-            Vælg den pakke, der passer til dit kæledyrs behov.
-            Alle priser er vejledende og afhænger af dyrets størrelse,
-            pels-type og tilstand.
+          Vælg den pakke, der passer til dit kæledyrs behov.
+          Alle priser er vejledende og afhænger af dyrets størrelse,
+          pels-type og tilstand.
         </p>
       </MiniHero>
 
@@ -87,5 +104,13 @@ export default async function Priser() {
         </div>
       </section>
     </>
+  );
+}
+
+export default function Priser() {
+  return (
+    <Suspense fallback={<Loading />}>
+      <PriserContent />
+    </Suspense>
   );
 }

@@ -1,6 +1,16 @@
 import { requireAdmin } from "@/lib/supabase/auth";
 import Calendar from "../../../components/admin/AvailabilityCalendar";
 import classes from "../admin.module.css";
+import { Metadata } from "next";
+export const instant = false;
+
+export const metadata: Metadata = {
+    title: "Tilgængelighed | Snude Pelspleje",
+    robots: {
+      index: false,
+      follow: false,
+    },
+};
 
 export default async function CalendarPage() {
     await requireAdmin();

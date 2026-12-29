@@ -1,6 +1,9 @@
 import { requireAdmin } from "@/lib/supabase/auth";
 import BookingList from "../../../components/admin/BookingList";
 import classes from "../admin.module.css";
+import { Metadata } from "next";
+
+export const instant = false;
 
 const dateFormatter = new Intl.DateTimeFormat("da-DK", {
   day: "2-digit",
@@ -22,6 +25,14 @@ const timeFormatter = new Intl.DateTimeFormat("da-DK", {
   timeZone: "Europe/Copenhagen",
 });
 
+export const metadata: Metadata = {
+  title: "Bookinger | Snude Pelspleje",
+  robots: {
+    index: false,
+    follow: false,
+  },
+};
+
 export default async function AdminBookingsPage() {
   const supabase = await requireAdmin();
 
@@ -39,7 +50,6 @@ export default async function AdminBookingsPage() {
 
   if (error) {
     console.error("Bookings error:", error);
-
     return <p>Kunne ikke hente bookinger.</p>;
   }
 
