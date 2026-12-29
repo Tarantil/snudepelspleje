@@ -1,0 +1,202 @@
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  
+  .fieldsGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+  
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .label {
+    color: var(--admin-text);
+    font-size: 14px;
+    font-weight: 500;
+  }
+  
+  .select {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+  
+    color: var(--admin-text);
+    font-size: 14px;
+  
+    background: var(--admin-surface);
+    border: 1px solid var(--admin-border);
+    border-radius: 8px;
+  
+    outline: none;
+    transition: border-color 0.2s ease;
+  }
+  
+  .select:focus {
+    border-color: var(--admin-primary);
+  }
+  
+  /* Prices */
+  
+  .priceSection {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  
+  .sectionHeading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  
+  .sectionHeading h3 {
+    margin: 0;
+    color: var(--admin-text);
+    font-size: 16px;
+    font-weight: 500;
+  }
+  
+  .addButton {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  
+    padding: 9px 13px;
+  
+    color: var(--admin-primary);
+    font-size: 13px;
+    font-weight: 500;
+  
+    background: var(--admin-surface);
+    border: 1px solid var(--admin-border);
+    border-radius: 8px;
+  
+    cursor: pointer;
+    transition: background 0.2s ease;
+  }
+  
+  .addButton:hover {
+    background: var(--background-2);
+  }
+  
+  .priceRow {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr 0.7fr 36px;
+    align-items: end;
+    gap: 14px;
+  
+    padding: 18px;
+  
+    background: var(--background-2);
+    border: 1px solid var(--admin-border);
+    border-radius: 12px;
+  }
+  
+  .removePriceButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  
+    width: 36px;
+    height: 40px;
+  
+    color: var(--admin-text-secondary);
+    background: var(--admin-surface);
+    border: 1px solid var(--admin-border);
+    border-radius: 8px;
+  
+    cursor: pointer;
+    transition:
+      color 0.2s ease,
+      background 0.2s ease;
+  }
+  
+  .removePriceButton:hover:not(:disabled) {
+    color: #A35F56;
+    background: #F4E4E1;
+  }
+  
+  .removePriceButton:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+  
+  /* Publish toggle */
+  
+  .publishToggle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  
+    color: var(--admin-text);
+    font-size: 14px;
+    cursor: pointer;
+  }
+  
+  .publishToggle input {
+    width: 17px;
+    height: 17px;
+    accent-color: var(--admin-primary);
+    cursor: pointer;
+  }
+  
+  /* Error */
+  
+  .error {
+    margin: 0;
+    padding: 12px 14px;
+  
+    color: #A35F56;
+    font-size: 14px;
+  
+    background: #F4E4E1;
+    border: 1px solid #EDD5D1;
+    border-radius: 10px;
+  }
+  
+  /* Loading */
+  
+  .spinner {
+    animation: spin 1s linear infinite;
+  }
+  
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  
+  .submitButton {
+    width: fit-content;
+    min-width: 220px;
+  }
+  
+  /* Responsive */
+  
+  @media (max-width: 768px) {
+    .fieldsGrid {
+      grid-template-columns: 1fr;
+    }
+  
+    .priceRow {
+      grid-template-columns: 1fr;
+    }
+  
+    .removePriceButton {
+      width: 100%;
+    }
+  
+    .submitButton {
+      width: 100%;
+    }
+  }
+  

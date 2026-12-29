@@ -1,0 +1,225 @@
+.section{
+  overflow: hidden;
+  background: var(--background-3);
+}
+.wrapper {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.9fr);
+    align-items: center;
+    gap: 48px;
+  
+    position: relative;
+    width: 100%;
+    height: 650px;
+  
+    
+  }
+  
+  /* Text */
+  
+  .galleryContent {
+    position: relative;
+    z-index: 2;
+    max-width: 460px;
+  }
+  
+  .galleryContent h2 {
+    margin: 20px 0;
+  }
+  
+  .galleryContent p {
+    margin-bottom: 32px;
+  }
+  
+  /* Vertical marquee */
+  
+  .galleryMarquee {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  
+    height: 100%;
+    min-width: 0;
+  
+    overflow: hidden;
+
+  }
+  
+  .galleryColumn {
+    min-width: 0;
+    height: 100%;
+    overflow: hidden;
+  }
+  
+  .galleryTrack {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  
+    animation: scrollUp linear infinite;
+    will-change: transform;
+  }
+  
+  .column1 .galleryTrack {
+    animation-duration: 36s;
+    animation-delay: -12s;
+  }
+  
+  .column2 .galleryTrack {
+    animation-duration: 44s;
+    animation-delay: -28s;
+  }
+  
+  .column3 .galleryTrack {
+    animation-duration: 39s;
+    animation-delay: -6s;
+  }
+  
+  .galleryColumn:hover .galleryTrack {
+    animation-play-state: paused;
+  }
+  
+  @keyframes scrollUp {
+    from {
+      transform: translateY(0);
+    }
+  
+    to {
+      transform: translateY(-50%);
+    }
+  }
+  
+  /* Individual photo */
+  
+  .galleryItem {
+    flex-shrink: 0;
+    width: 100%;
+  }
+  
+  .galleryImage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+  
+    overflow: hidden;
+    border-radius: 12px;
+    background: var(--background-3);
+  
+    box-shadow: 0 6px 20px rgba(50, 60, 60, 0.08);
+  }
+  
+  .galleryImage img {
+    display: block;
+    width: 100%;
+    height: 100%;
+  
+    object-fit: cover;
+  }
+  
+  /* Før / Efter label */
+  
+  .imageLabel {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+  
+    padding: 6px 14px;
+    border-radius: 50px;
+  
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+  
+  .beforeLabel {
+    color: var(--text);
+    background: #e8d2b9;
+  }
+  
+  .afterLabel {
+    color: white;
+    background: var(--accent);
+  }
+  
+  /* Caption */
+  
+  .galleryCaption {
+    padding: 10px 4px 4px;
+  }
+  
+  .galleryCaption h3 {
+    margin: 0;
+    color: var(--text);
+  
+    font-size: 1rem;
+    font-weight: 600;
+  }
+  
+  .galleryCaption p {
+    margin: 3px 0 0;
+  
+    color: var(--text);
+    font-size: 0.85rem;
+    line-height: 1.4;
+  }
+  
+  /* Tablet */
+  
+  @media (max-width: 900px) {
+    .wrapper {
+      
+      gap: 28px;
+      height: 680px;
+    }
+  
+    .galleryMarquee {
+      gap: 12px;
+    }
+  
+    .galleryTrack {
+      gap: 12px;
+    }
+  }
+  
+  /* Mobile */
+  
+  @media (max-width: 650px) {
+    .wrapper {
+      grid-template-columns: 1fr;
+      gap: 32px;
+      padding: 50px 0;
+      height: auto;
+    }
+  
+    .galleryContent {
+      max-width: 100%;
+    }
+  
+    .galleryMarquee {
+      height: 520px;
+      gap: 12px;
+    }  
+  
+    .galleryTrack {
+      gap: 12px;
+    }
+  
+    .column1 .galleryTrack {
+      animation-duration: 32s;
+    }
+  
+    .column2 .galleryTrack {
+      animation-duration: 40s;
+    }
+  
+    .galleryImage {
+      border-radius: 10px;
+    }
+  
+    .imageLabel {
+      top: 8px;
+      left: 8px;
+      padding: 5px 10px;
+      font-size: 0.75rem;
+    }
+  }
+  

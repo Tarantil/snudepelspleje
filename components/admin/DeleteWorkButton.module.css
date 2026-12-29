@@ -1,0 +1,25 @@
+.deleteButton {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 12px;
+    font-size: 13px;
+    text-decoration: none;
+    border: none;
+    margin: 0;
+  
+    background: transparent;
+    color: #b85c5c;
+    cursor: pointer;
+    transition:
+      color 0.2s ease;
+  }
+  
+  .deleteButton:hover {
+    color: #a34848;
+  }
+  
+  .deleteButton:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }

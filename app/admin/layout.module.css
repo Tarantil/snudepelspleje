@@ -1,0 +1,29 @@
+
+.layout {
+  display: flex;
+  min-height: 100vh;
+  background: var(--white);
+}
+
+.content {
+  flex: 1;
+  min-width: 0;
+  padding: 40px;
+}
+
+@media (max-width: 1024px) {
+  .content {
+      padding: 30px;
+  }
+}
+
+@media (max-width: 768px) {
+  .layout {
+      display: block;
+  }
+
+  .content {
+      width: 100%;
+      padding: 20px 16px;
+  }
+}

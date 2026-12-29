@@ -1,0 +1,315 @@
+.calendar {
+    width: 100%;
+  }
+  
+  .calendarRoot {
+    width: 100%;
+    color: var(--text);
+    font-size: 1rem;
+  }
+  
+  .months {
+    width: 100%;
+    position: relative;
+  }
+  
+  .month {
+    width: 100%;
+    position: relative;
+  }
+  
+  /* Month header */
+  
+  .monthCaption {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    margin-bottom: 1.5rem;
+  }
+  
+  .captionLabel {
+    color: var(--accent-dark);
+    font-size: 1.25rem;
+    font-weight: 600;
+    text-transform: capitalize;
+  }
+  
+  /* Navigation */
+  
+
+/* Navigation */
+
+  
+  .calendarRoot .nav {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 320px;
+  
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  
+    z-index: 2;
+    pointer-events: none;
+  }
+  
+  .calendarRoot .navButton {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+  
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: var(--white);
+    color: var(--accent);
+  
+    cursor: pointer;
+    pointer-events: auto;
+    transition: background 0.2s ease;
+  }
+  
+  .calendarRoot .navButton:hover {
+    background: var(--light-blue);
+  }
+  
+  .calendarRoot .navButton:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+  
+  .calendarRoot :global(.rdp-chevron) {
+    width: 18px;
+    height: 18px;
+    fill: var(--accent);
+  }
+  
+  /* Calendar grid */
+  
+  .monthGrid {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 4px 8px;
+  }
+  
+  .weekdays {
+    height: 40px;
+  }
+  
+  .weekday {
+    text-align: center;
+    color: #8a9693;
+    font-size: 0.8rem;
+    font-weight: 500;
+    text-transform: lowercase;
+  }
+  
+  .week {
+    height: 48px;
+  }
+  
+  .day {
+    width: 14.28%;
+    text-align: center;
+  }
+  
+  /* Day buttons */
+  
+  .calendarRoot .dayButton {
+    width: 42px;
+    height: 42px;
+    max-width: none;
+    aspect-ratio: auto;
+    margin: 0 auto;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid transparent;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--text);
+    font-size: 0.95rem;
+    font-weight: 400;
+    box-shadow: none;
+    cursor: pointer;
+    transition:
+      background 0.2s ease,
+      color 0.2s ease,
+      border-color 0.2s ease;
+  }
+  
+  /* Available dates */
+  
+  .calendarRoot .available .dayButton {
+    background: #e4f1ed;
+    color: var(--accent-dark);
+    font-weight: 600;
+  }
+  
+  .calendarRoot .available .dayButton:hover {
+    background: #cde5df;
+    border-color: var(--border);
+  }
+  
+  /* Selected date */
+  
+  .calendarRoot .selected .dayButton {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--white);
+    font-weight: 600;
+    border-radius: 50%;
+  }
+  
+  .calendarRoot .selected .dayButton:hover {
+    background: var(--accent-dark);
+    color: var(--white);
+  }
+  
+  /* Today */
+  
+  .calendarRoot .today .dayButton {
+    border-color: var(--accent);
+  }
+  
+  /* Disabled dates */
+  
+  .calendarRoot .disabled .dayButton {
+    background: transparent;
+    color: #c4c9c7;
+    cursor: not-allowed;
+  }
+  
+  .calendarRoot .outside .dayButton {
+    visibility: hidden;
+  }
+
+  .available .dayButton {
+    background: #eaf1e8;
+    color: #54745a;
+  }
+  
+  .closed .dayButton {
+    background: #f5ece7;
+    color: #a17b6c;
+  }
+/* Tablet */
+@media (max-width: 768px) {
+  .calendarRoot {
+      font-size: 0.9rem;
+  }
+
+  .monthCaption {
+      margin-bottom: 1rem;
+  }
+
+  .captionLabel {
+      font-size: 1.1rem;
+  }
+
+  .calendarRoot .nav {
+      max-width: 280px;
+  }
+
+  .monthGrid {
+      border-spacing: 2px 6px;
+  }
+
+  .weekdays {
+      height: 36px;
+  }
+
+  .weekday {
+      font-size: 0.75rem;
+  }
+
+  .week {
+      height: 42px;
+  }
+
+  .calendarRoot .dayButton {
+      width: 36px;
+      height: 36px;
+      font-size: 0.85rem;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .calendarRoot {
+      font-size: 0.85rem;
+  }
+  .monthCaption {
+      min-height: 40px;
+      margin-bottom: 0.75rem;
+  }
+
+  .captionLabel {
+      font-size: 1rem;
+  }
+
+  .calendarRoot .nav {
+      height: 40px;
+      max-width: 100%;
+      padding: 0 4px;
+  }
+
+  .calendarRoot .navButton {
+      width: 32px;
+      height: 32px;
+  }
+
+  .calendarRoot :global(.rdp-chevron) {
+      width: 16px;
+      height: 16px;
+  }
+
+  .monthGrid {
+      border-spacing: 0;
+  }
+
+  .weekdays {
+      height: 32px;
+  }
+
+  .weekday {
+      font-size: 0.7rem;
+  }
+
+  .week {
+      height: 38px;
+  }
+
+  .calendarRoot .dayButton {
+      width: 32px;
+      height: 32px;
+      font-size: 0.8rem;
+  }
+}
+
+/* Small mobile */
+@media (max-width: 360px) {
+  .calendarRoot .dayButton {
+      width: 28px;
+      height: 28px;
+      font-size: 0.75rem;
+  }
+
+  .week {
+      height: 34px;
+  }
+
+  .weekday {
+      font-size: 0.65rem;
+  }
+}

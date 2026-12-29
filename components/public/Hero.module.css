@@ -1,0 +1,68 @@
+.hero {
+    min-height: 700px;
+    margin-top: calc(var(--header-height) * -1);
+    position: relative;
+    padding:
+      calc(var(--header-height) + clamp(32px, 7vh, 90px))
+      0
+      clamp(50px, 7vh, 90px);
+    background-color: var(--background-2);
+    overflow: hidden;
+    margin-bottom: 0;
+}
+.content{
+    max-width: 573px;
+    
+}
+.hero h1{
+    margin-bottom: 18px;
+}
+.btn{
+    margin-top: 40px;
+}
+.heroImg{
+    position: absolute;
+    bottom: 0;
+    right: -41px;
+
+    max-width: 50vw;
+    height: auto;
+    z-index: 1;
+}
+.limitHeight .heroImg{
+    max-height: 40vw;
+    bottom: -50px;
+    right: 0;
+}
+.bubble1, .bubble2{
+    position: absolute;
+    height: auto;
+}
+.bubble1{
+    width: 55vw;
+    right: -50px;
+    bottom: 0;
+}
+.bubble2{
+    width: 45vw;
+    right: -15%;
+    bottom: -25%;
+}
+
+@media (max-height:681px) {
+    .hero{
+        min-height: 100svh;
+    }
+}
+@media (max-width:681px) {
+    .heroImg, .limitHeight .heroImg{
+        max-height: 300px;
+        bottom: -3%;
+        height: 100%;
+        max-width: unset;
+        right: 0;
+    }
+    .hero{
+        padding-bottom: 250px;
+    }
+}

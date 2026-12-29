@@ -1,0 +1,165 @@
+/* TIERED PRICE ITEM */
+
+.item {
+    border-radius: 20px;
+    flex-direction: column;
+    max-width: 400px;
+    height: 100%;
+    display: flex;
+    flex: 1;
+}
+
+.head {
+    background-color: var(--light-blue);
+    padding: 30px 30px 50px;
+    text-align: center;
+    border-radius: 20px 20px 0 0;
+    min-height: 190px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+.row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 10px 0;
+}
+
+.body {
+    background-color: var(--white);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
+    margin-top: -30px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.size span {
+    color: var(--accent-dark);
+    margin-right: 5px;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.row + .row {
+    border-top: 1px solid var(--border);
+}
+
+.price {
+    color: var(--accent);
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.price span {
+    font-size: 25px;
+}
+
+.include {
+    margin-top: 20px;
+    padding: 20px 15px;
+    border-radius: 10px;
+    background-color: var(--light-blue);
+}
+
+.include ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+.include ul li {
+    position: relative;
+    padding-left: 25px;
+    font-weight: 700;
+}
+
+.include ul li + li {
+    margin-top: 10px;
+}
+
+.include ul li::before {
+    content: '';
+    width: 20px;
+    height: 20px;
+    position: absolute;
+    left: 0;
+    top: 0;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 24 24' fill='none' stroke='%231C6061' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+}
+
+.item :global(.btn-centered) {
+    margin-top: auto;
+    margin-bottom: 0;
+    padding-top: 25px;
+}
+
+
+/* FIXED PRICE ITEM */
+
+.itemMini {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1.5fr);
+    align-items: center;
+    gap: 25px;
+    background-color: var(--white);
+    box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
+    padding: 15px 20px;
+    border-radius: 20px;
+}
+
+.itemMini svg {
+    width: 100%;
+    height: auto;
+    color: var(--accent);
+}
+
+.itemMini .price {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.itemMini .price span {
+    font-size: 32px;
+}
+
+.itemMini :global(.btn) {
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 1056px) {
+    .item{
+        width: 400px;
+        flex: unset;
+    }
+}
+
+@media (max-width: 990px) {
+    .itemMini {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 15px;
+    }
+
+    .itemMini .price {
+        align-items: center;
+        gap: 10px;
+        flex-direction: row;
+    }
+
+    .itemMini :global(.btn) {
+        width: 100%;
+        text-align: center;
+    }
+}
+

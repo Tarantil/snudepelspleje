@@ -1,0 +1,24 @@
+.columns{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+.columns img{
+    border-radius: 20px;
+}
+.left{
+    width: 50%;
+}
+.right{
+    width: 40%;
+}
+
+@media (max-width: 550px) {
+    .columns{
+        flex-direction: column;
+    }
+    .left, .right{
+        width: 100%;
+    }
+}
