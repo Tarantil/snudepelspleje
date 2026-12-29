@@ -206,6 +206,7 @@ section{
   }
   .btn{
     font-size: 16px;
+    min-height: 40px;
   }
   .eyebrow{
     font-size: 12px;
@@ -230,4 +231,5 @@ section{
   h5{
     font-size: 18px;
   }
+  
 }
